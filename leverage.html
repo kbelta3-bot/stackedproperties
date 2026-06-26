@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leverage — AI Systems for Real Estate · A Stacked Property Offering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #1A1A18; --ink-mid: #4A4A46; --ink-light: #8A8A84;
+  --paper: #F7F5F0; --paper-warm: #EDE9E0;
+  --accent: #2D5A3D; --accent-light: #4A8C62; --accent-pale: #E8F0EB;
+  --gold: #C9A84C; --gold-pale: #F7F0E0;
+  --investor: #1A3A5C; --investor-light: #2E6094; --investor-pale: #E6EEF7;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --rule: 1px solid #D8D4CC;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 64px; background: var(--paper); border-bottom: var(--rule); }
+.nav-logo { font-family: var(--serif); font-size: 22px; color: var(--ink); letter-spacing: -0.01em; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 14px; color: var(--ink-mid); text-decoration: none; font-weight: 400; }
+.nav-links a:hover { color: var(--ink); }
+.nav-parent { font-size: 12px; color: var(--ink-light); text-decoration: none; font-weight: 400; letter-spacing: 0.02em; }
+.nav-parent:hover { color: var(--ink-mid); }
+.nav-cta { background: var(--accent); color: white; border: none; padding: 9px 20px; border-radius: 4px; font-size: 14px; font-family: var(--sans); font-weight: 500; cursor: pointer; text-decoration: none; }
+.nav-cta:hover { background: #224830; }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 2.5rem 80px; max-width: 1100px; margin: 0 auto; }
+.hero-inner { max-width: 680px; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.75rem; }
+.hero-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+.hero h1 { font-family: var(--serif); font-size: clamp(44px, 6vw, 72px); line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 1.5rem; font-weight: 400; }
+.hero h1 em { font-style: italic; color: var(--accent-light); }
+.hero-sub { font-size: 18px; color: var(--ink-mid); line-height: 1.65; max-width: 520px; margin-bottom: 2.5rem; font-weight: 300; }
+.hero-actions { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.btn-primary { background: var(--accent); color: white; border: none; padding: 14px 28px; border-radius: 4px; font-size: 15px; font-family: var(--sans); font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn-primary:hover { background: #224830; }
+.btn-ghost { background: none; border: var(--rule); color: var(--ink); padding: 14px 28px; border-radius: 4px; font-size: 15px; font-family: var(--sans); font-weight: 400; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn-ghost:hover { background: var(--paper-warm); }
+.hero-stat-row { display: flex; gap: 2.5rem; margin-top: 4rem; padding-top: 2rem; border-top: var(--rule); }
+.hero-stat .s-num { font-family: var(--serif); font-size: 36px; color: var(--ink); line-height: 1; }
+.hero-stat .s-label { font-size: 13px; color: var(--ink-light); margin-top: 4px; }
+
+/* WHO WE SERVE */
+.who { padding: 80px 2.5rem; background: var(--ink); }
+.who-inner { max-width: 1100px; margin: 0 auto; }
+.who h2 { font-family: var(--serif); font-size: clamp(28px, 3.5vw, 42px); color: var(--paper); font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.875rem; }
+.who-lead { font-size: 16px; color: #7A7A74; max-width: 520px; margin-bottom: 3rem; font-weight: 300; line-height: 1.7; }
+.who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.who-card { border-radius: 2px; padding: 2rem; }
+.who-card.operators { background: #222220; border: 1px solid #2A2A28; }
+.who-card.investors { background: #1A2A38; border: 1px solid #243444; }
+.who-card .wc-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; display: block; }
+.who-card.operators .wc-tag { color: var(--accent-light); }
+.who-card.investors .wc-tag { color: #6AAAD4; }
+.who-card h3 { font-family: var(--serif); font-size: 24px; color: var(--paper); font-weight: 400; margin-bottom: 0.875rem; letter-spacing: -0.01em; }
+.who-card p { font-size: 14px; color: #7A7A74; line-height: 1.7; margin-bottom: 1.25rem; }
+.who-list { list-style: none; }
+.who-list li { font-size: 13px; color: #9A9A94; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; gap: 8px; }
+.who-list li:last-child { border-bottom: none; }
+.who-list li::before { content: '→'; font-size: 11px; opacity: 0.4; flex-shrink: 0; }
+
+/* PAIN */
+.pain { background: var(--paper-warm); padding: 80px 2.5rem; }
+.pain-inner { max-width: 1100px; margin: 0 auto; }
+.pain-toggle { display: flex; gap: 0; margin-bottom: 3rem; border: var(--rule); border-radius: 4px; overflow: hidden; width: fit-content; }
+.pain-toggle button { background: none; border: none; padding: 10px 24px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: var(--sans); color: var(--ink-mid); transition: all 0.15s; }
+.pain-toggle button.active { background: var(--ink); color: white; }
+.pain-set { display: none; }
+.pain-set.active { display: block; }
+.pain-header { margin-bottom: 2.5rem; }
+.pain-header h2 { font-family: var(--serif); font-size: clamp(28px, 3.5vw, 42px); color: var(--ink); font-weight: 400; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+.pain-header p { font-size: 16px; color: var(--ink-mid); max-width: 520px; font-weight: 300; line-height: 1.7; }
+.pain-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #D8D4CC; border: 1px solid #D8D4CC; }
+.pain-card { background: white; padding: 1.75rem; }
+.pain-card .p-icon { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+.pain-card.op .p-icon { color: var(--accent); }
+.pain-card.inv .p-icon { color: var(--investor-light); }
+.pain-card .p-headline { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.4; }
+.pain-card .p-body { font-size: 13px; color: var(--ink-mid); line-height: 1.65; }
+
+/* HOW IT WORKS */
+.how { padding: 100px 2.5rem; max-width: 1100px; margin: 0 auto; }
+.section-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 8px; margin-bottom: 1.25rem; }
+.section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+.how h2 { font-family: var(--serif); font-size: clamp(32px, 4vw, 48px); color: var(--ink); font-weight: 400; margin-bottom: 1rem; letter-spacing: -0.02em; }
+.how-lead { font-size: 17px; color: var(--ink-mid); max-width: 520px; margin-bottom: 4rem; font-weight: 300; line-height: 1.7; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--paper-warm); border: 2px solid var(--paper-warm); }
+.step { background: var(--paper); padding: 2rem; }
+.step-num { font-family: var(--serif); font-size: 48px; color: var(--paper-warm); line-height: 1; margin-bottom: 1.25rem; font-weight: 400; }
+.step h3 { font-size: 16px; font-weight: 500; margin-bottom: 0.625rem; }
+.step p { font-size: 14px; color: var(--ink-mid); line-height: 1.65; }
+
+/* VALUE PROPS */
+.value { padding: 100px 2.5rem; background: var(--accent-pale); }
+.value-inner { max-width: 1100px; margin: 0 auto; }
+.value-toggle { display: flex; gap: 0; margin-bottom: 3rem; border: 1px solid #B8D0C0; border-radius: 4px; overflow: hidden; width: fit-content; }
+.value-toggle button { background: none; border: none; padding: 10px 24px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: var(--sans); color: var(--accent); transition: all 0.15s; }
+.value-toggle button.active { background: var(--accent); color: white; }
+.value-set { display: none; }
+.value-set.active { display: block; }
+.value-header { margin-bottom: 2.5rem; }
+.value-header h2 { font-family: var(--serif); font-size: clamp(32px, 4vw, 48px); color: var(--ink); font-weight: 400; margin-bottom: 1rem; letter-spacing: -0.02em; }
+.value-header p { font-size: 17px; color: var(--ink-mid); max-width: 520px; font-weight: 300; }
+.value-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.value-card { background: white; padding: 2rem; border-radius: 2px; border: var(--rule); }
+.value-card .vc-before { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: #C0553A; margin-bottom: 0.5rem; }
+.value-card .vc-after { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-top: 1.25rem; margin-bottom: 0.5rem; }
+.value-card.inv .vc-after { color: var(--investor); }
+.value-card .vc-text { font-size: 15px; line-height: 1.6; }
+.value-card .vc-text.after { font-weight: 500; }
+.value-card .vc-divider { width: 100%; height: 1px; background: var(--paper-warm); margin: 1rem 0; }
+
+/* SERVICES */
+.services { padding: 100px 2.5rem; max-width: 1100px; margin: 0 auto; }
+.services h2 { font-family: var(--serif); font-size: clamp(32px, 4vw, 48px); color: var(--ink); font-weight: 400; margin-bottom: 1rem; letter-spacing: -0.02em; }
+.services-lead { font-size: 17px; color: var(--ink-mid); max-width: 520px; margin-bottom: 3.5rem; font-weight: 300; }
+.services-section-label { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 1rem; margin-top: 2.5rem; padding-bottom: 0.5rem; border-bottom: var(--rule); }
+.services-section-label:first-of-type { margin-top: 0; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: var(--rule); }
+.services-grid.inv { border-color: #B5CDE0; }
+.service-card { padding: 2rem; border-right: var(--rule); border-bottom: var(--rule); }
+.services-grid.inv .service-card { border-color: #B5CDE0; }
+.service-card:nth-child(3n) { border-right: none; }
+.service-card:last-child, .service-card:nth-last-child(2), .service-card:nth-last-child(3) { border-bottom: none; }
+.sc-tag { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; margin-bottom: 1rem; }
+.sc-tag.audit { background: var(--gold-pale); color: #7A5A1A; }
+.sc-tag.build { background: var(--accent-pale); color: #1A4030; }
+.sc-tag.retainer { background: #EDE8F5; color: #4A2D8A; }
+.sc-tag.investor { background: var(--investor-pale); color: var(--investor); }
+.service-card h3 { font-size: 16px; font-weight: 500; margin-bottom: 0.5rem; }
+.service-card p { font-size: 13px; color: var(--ink-mid); line-height: 1.65; margin-bottom: 1.25rem; }
+.service-card .sc-price { font-family: var(--serif); font-size: 22px; color: var(--ink); }
+.service-card .sc-price span { font-family: var(--sans); font-size: 13px; color: var(--ink-light); font-weight: 300; }
+
+/* PROOF */
+.proof { background: var(--ink); padding: 80px 2.5rem; }
+.proof-inner { max-width: 1100px; margin: 0 auto; }
+.proof h2 { font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); color: var(--paper); font-weight: 400; margin-bottom: 3rem; letter-spacing: -0.02em; }
+.proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.proof-card { background: #222220; padding: 1.75rem; border-radius: 2px; }
+.proof-card.inv-proof { background: #1A2A38; }
+.proof-quote { font-size: 15px; color: #C8C8C2; line-height: 1.7; font-style: italic; margin-bottom: 1.5rem; }
+.proof-attr { font-size: 13px; color: #7A7A74; }
+.proof-attr strong { color: var(--paper); display: block; font-size: 14px; margin-bottom: 2px; font-style: normal; }
+.proof-type { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+.proof-type.op { color: var(--accent-light); }
+.proof-type.inv { color: #6AAAD4; }
+
+/* CTA */
+.cta-section { padding: 100px 2.5rem; text-align: center; max-width: 720px; margin: 0 auto; }
+.cta-section h2 { font-family: var(--serif); font-size: clamp(36px, 5vw, 60px); color: var(--ink); font-weight: 400; margin-bottom: 1.25rem; letter-spacing: -0.02em; line-height: 1.1; }
+.cta-section p { font-size: 17px; color: var(--ink-mid); margin-bottom: 2.5rem; font-weight: 300; line-height: 1.7; }
+.cta-note { font-size: 13px; color: var(--ink-light); margin-top: 1rem; }
+
+footer { border-top: var(--rule); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo { font-family: var(--serif); font-size: 18px; color: var(--ink); }
+.footer-note { font-size: 13px; color: var(--ink-light); }
+.footer-parent { font-size: 13px; color: var(--ink-light); text-decoration: none; }
+.footer-parent:hover { color: var(--ink-mid); }
+
+@media (max-width: 768px) {
+  nav { padding: 0 1.25rem; }
+  .nav-links { display: none; }
+  .hero, .how, .services { padding: 100px 1.25rem 60px; max-width: none; }
+  .hero-stat-row { gap: 1.5rem; }
+  .who, .pain, .value, .proof { padding: 60px 1.25rem; }
+  .who-inner, .pain-inner, .value-inner, .proof-inner { max-width: none; }
+  .who-grid, .value-grid, .proof-grid { grid-template-columns: 1fr; }
+  .steps, .services-grid { grid-template-columns: 1fr; }
+  .service-card { border-right: none; }
+  .cta-section { padding: 60px 1.25rem; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Leverage</div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-parent">← Stacked Property</a></li>
+    <li><a href="#who">Who we help</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+  </ul>
+  <a href="https://calendly.com/stackedpropertyleveraged/30min" target="_blank" class="nav-cta">Book a free audit</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">AI systems for real estate</div>
+    <h1>Your real estate business is growing.<br><em>Your systems aren't.</em></h1>
+    <p class="hero-sub">We build AI-powered systems for property managers, landlords, STR operators, and real estate investors — so you can move faster, scale smarter, and stop doing manually what should run automatically.</p>
+    <div class="hero-actions">
+      <a href="https://calendly.com/stackedpropertyleveraged/30min" target="_blank" class="btn-primary">Book a free 30-min audit</a>
+      <a href="#who" class="btn-ghost">See who we help</a>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="s-num">10+</div>
+        <div class="s-label">hours saved per week, on average</div>
+      </div>
+      <div class="hero-stat">
+        <div class="s-num">30</div>
+        <div class="s-label">days to a working system</div>
+      </div>
+      <div class="hero-stat">
+        <div class="s-num">2×</div>
+        <div class="s-label">deal or unit capacity without new hires</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="who" id="who">
+  <div class="who-inner">
+    <h2>Two types of real estate professionals. One consistent result.</h2>
+    <p class="who-lead">Whether you're managing properties or acquiring them — the operational drag is the same. You're doing too much manually and it's slowing you down.</p>
+    <div class="who-grid">
+      <div class="who-card operators">
+        <span class="wc-tag">Property operators</span>
+        <h3>Property managers, landlords & STR hosts</h3>
+        <p>You're managing units, tenants, and guests. The communication alone is a part-time job. We build the systems that handle the repetitive work so you can focus on growing your portfolio.</p>
+        <ul class="who-list">
+          <li>Residential & commercial landlords</li>
+          <li>Short-term rental / Airbnb operators</li>
+          <li>Boutique property management companies</li>
+          <li>Self-managing investors with 5–100+ units</li>
+        </ul>
+      </div>
+      <div class="who-card investors">
+        <span class="wc-tag">Real estate investors</span>
+        <h3>Investors who need to move faster and manage smarter</h3>
+        <p>You're sourcing deals, running numbers, managing capital, and reporting to partners — all while keeping your day job or running other businesses. We compress your deal cycle and eliminate the manual work that slows everything down.</p>
+        <ul class="who-list">
+          <li>Buy-and-hold residential investors</li>
+          <li>Fix-and-flip operators</li>
+          <li>Multifamily & small commercial investors</li>
+          <li>Investors with private capital or LP partners</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain" id="pain">
+  <div class="pain-inner">
+    <div class="pain-toggle">
+      <button class="active" onclick="togglePain('operators', this)">Property operators</button>
+      <button onclick="togglePain('investors', this)">Real estate investors</button>
+    </div>
+
+    <div class="pain-set active" id="pain-operators">
+      <div class="pain-header">
+        <h2>The work that's eating your time</h2>
+        <p>Every property operator we talk to is doing the same five things manually that they shouldn't be doing at all.</p>
+      </div>
+      <div class="pain-cards">
+        <div class="pain-card op">
+          <div class="p-icon">01 — communication</div>
+          <div class="p-headline">Writing the same messages over and over</div>
+          <div class="p-body">Check-in instructions. Late rent notices. Maintenance confirmations. Answering "what's the wifi password" for the 400th time.</div>
+        </div>
+        <div class="pain-card op">
+          <div class="p-icon">02 — listings</div>
+          <div class="p-headline">Rewriting property descriptions from scratch</div>
+          <div class="p-body">Every new listing, every platform, every season update — hours of writing that should take minutes.</div>
+        </div>
+        <div class="pain-card op">
+          <div class="p-icon">03 — leads</div>
+          <div class="p-headline">Leads going cold while you manage operations</div>
+          <div class="p-body">You know you should follow up faster. But you're fielding maintenance calls and chasing contractors.</div>
+        </div>
+        <div class="pain-card op">
+          <div class="p-icon">04 — maintenance</div>
+          <div class="p-headline">Maintenance requests living in your head</div>
+          <div class="p-body">No system, no triage, no paper trail. Just a growing text thread and a vendor who may or may not show up.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-set" id="pain-investors">
+      <div class="pain-header">
+        <h2>The friction slowing down your deals</h2>
+        <p>Every investor we talk to is losing time in the same four places — and most of it is automatable.</p>
+      </div>
+      <div class="pain-cards">
+        <div class="pain-card inv">
+          <div class="p-icon">01 — underwriting</div>
+          <div class="p-headline">Running numbers manually every time</div>
+          <div class="p-body">Pro formas built from scratch. Comp research done by hand. Investment memos that take hours to write. AI can compress all of this to minutes.</div>
+        </div>
+        <div class="pain-card inv">
+          <div class="p-icon">02 — deal flow</div>
+          <div class="p-headline">Off-market outreach that never gets done</div>
+          <div class="p-body">You know direct outreach to motivated sellers and wholesalers works. You just never have time to do it consistently. Automated sequences fix this.</div>
+        </div>
+        <div class="pain-card inv">
+          <div class="p-icon">03 — reporting</div>
+          <div class="p-headline">Investor updates that take half a day to produce</div>
+          <div class="p-body">LP communications, performance summaries, distribution memos — all highly templatable and all eating hours you don't have.</div>
+        </div>
+        <div class="pain-card inv">
+          <div class="p-icon">04 — due diligence</div>
+          <div class="p-headline">Document chaos during every transaction</div>
+          <div class="p-body">Inspection reports, vendor quotes, title docs, lease abstracts — a flood of information with no system to organize, summarize, or flag issues.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-eyebrow">The process</div>
+  <h2>From intake to running system in 30 days</h2>
+  <p class="how-lead">We start with a deep audit of how you actually work — not how you think you work — then build systems around your real workflows and tools.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Workflow audit</h3>
+      <p>We map every repetitive task in your operation: who does it, how long it takes, how often. Operators discover communication is the culprit. Investors discover it's underwriting and reporting. Either way, the audit is free.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>System design</h3>
+      <p>We identify your 3–5 highest-leverage opportunities and design an AI system around your actual tools — not ones you'd have to switch to or learn from scratch.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Build & train</h3>
+      <p>We build it, connect it to your stack, and make sure you and your team can actually use it. No technical knowledge required. Most clients are running their first automated workflow within two weeks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="value" id="results">
+  <div class="value-inner">
+    <div class="value-toggle">
+      <button class="active" onclick="toggleValue('operators', this)">Property operators</button>
+      <button onclick="toggleValue('investors', this)">Real estate investors</button>
+    </div>
+
+    <div class="value-set active" id="value-operators">
+      <div class="value-header">
+        <h2>What changes when the systems work</h2>
+        <p>These are the specific shifts operators describe after the first 60 days.</p>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <div class="vc-before">Before</div>
+          <div class="vc-text">Spending 2–3 hours daily answering guest and tenant messages, many of them identical to yesterday's.</div>
+          <div class="vc-divider"></div>
+          <div class="vc-after">After</div>
+          <div class="vc-text after">Routine inquiries handled automatically. You review exceptions, not every message.</div>
+        </div>
+        <div class="value-card">
+          <div class="vc-before">Before</div>
+          <div class="vc-text">Writing listing descriptions by hand for each new property or platform update — every single time.</div>
+          <div class="vc-divider"></div>
+          <div class="vc-after">After</div>
+          <div class="vc-text after">Enter 8 property facts. Get a polished, on-brand listing in 90 seconds — across every platform.</div>
+        </div>
+        <div class="value-card">
+          <div class="vc-before">Before</div>
+          <div class="vc-text">Leads sitting uncontacted for hours because you're managing active tenants and maintenance.</div>
+          <div class="vc-divider"></div>
+          <div class="vc-after">After</div>
+          <div class="vc-text after">Every lead gets a personalized follow-up within minutes. You only talk to the serious ones.</div>
+        </div>
+        <div class="value-card">
+          <div class="vc-before">Before</div>
+          <div class="vc-text">Maintenance requests buried in texts, emails, and voicemails. No system. Things fall through.</div>
+          <div class="vc-divider"></div>
+          <div class="vc-after">After</div>
+          <div class="vc-text after">One intake point. Auto-triage by urgency. Vendor brief drafted and sent. Everything logged.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="value-set" id="value-investors">
+      <div class="value-header">
+        <h2>What changes when the friction disappears</h2>
+        <p>These are the specific shifts investors describe after the first 60 days.</p>
+      </div>
+      <div class="value-grid">
+        <div class="value-card inv">
+          <div class="vc-before">Before</div>
+          <div class="vc-text">Building a pro forma from scratch for every deal — pulling comps manually, running numbers in a spreadsheet, writing the memo by hand.</div>
+          <div class="vc-divider"></div>
+          <div class="vc-after">After</div>
+          <div class="vc-text after">Input the property details. Get a complete underwriting summary, comp analysis, and investment memo draft in under 10 minutes.</div>
+        </div>
+        <div class="value-card inv">
+          <div class="vc-before">Before</div>
+          <div class="vc-text">Off-market outreach that happens in bursts when there's time — inconsistent, manual, easy to deprioritize.</div>
+          <div class="vc-divider"></div>
+          <div class="vc-after">After</div>
+          <div class="vc-text after">Automated seller and wholesaler sequences running in the background. Deal flow that doesn't depend on your calendar.</div>
+        </div>
+        <div class="value-card inv">
+          <div class="vc-before">Before</div>
+          <div class="vc-text">Monthly LP updates taking half a day to produce — pulling numbers, writing narrative, formatting the report.</div>
+          <div class="vc-divider"></div>
+          <div class="vc-after">After</div>
+          <div class="vc-text after">Investor reports generated from your data in minutes. Consistent, professional, on-brand every time.</div>
+        </div>
+        <div class="value-card inv">
+          <div class="vc-before">Before</div>
+          <div class="vc-text">Due diligence documents arriving in a flood — inspection reports, leases, vendor quotes — with no system to organize or surface the important stuff.</div>
+          <div class="vc-divider"></div>
+          <div class="vc-after">After</div>
+          <div class="vc-text after">AI reads, summarizes, and flags key items across every document. You review insights, not raw files.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-eyebrow">Services</div>
+  <h2>Built for operators. Built for investors.</h2>
+  <p class="services-lead">Every engagement starts with a free audit. From there, we scope what's right for your operation and your goals.</p>
+
+  <div class="services-section-label">For property operators & STR hosts</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="sc-tag audit">Entry point</div>
+      <h3>AI Workflow Audit</h3>
+      <p>A 2-week deep dive into your operations. We map your workflows, score the opportunities, and hand you a prioritized roadmap — whether you work with us or not.</p>
+      <div class="sc-price">$2,500 <span>one-time</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-tag build">Most popular</div>
+      <h3>Done-for-You Build</h3>
+      <p>We design and build the systems — communication automation, listing tools, lead follow-up, maintenance triage — and integrate them with your existing stack.</p>
+      <div class="sc-price">$5K–$15K <span>project</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-tag retainer">Ongoing</div>
+      <h3>Monthly Retainer</h3>
+      <p>Your ongoing AI partner. We iterate, troubleshoot, and add new systems as you grow. Most retainer clients add 20–30% more units within the first year.</p>
+      <div class="sc-price">$1,500–$3,000 <span>/month</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-tag audit">Airbnb / STR</div>
+      <h3>STR Automation Package</h3>
+      <p>Purpose-built for short-term rental operators. Guest messaging sequences, dynamic listing copy, review management, and full check-in automation.</p>
+      <div class="sc-price">$2K–$4K <span>one-time</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-tag build">Teams</div>
+      <h3>Team AI Training</h3>
+      <p>Half or full-day workshop for your team. Practical, hands-on training in the tools that will actually save them time — no jargon, no theory.</p>
+      <div class="sc-price">$2,500–$6,000 <span>per session</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-tag retainer">Custom</div>
+      <h3>Enterprise Scope</h3>
+      <p>Managing 100+ units or multiple locations? We scope a custom engagement that fits your scale with dedicated implementation support.</p>
+      <div class="sc-price">Let's talk</div>
+    </div>
+  </div>
+
+  <div class="services-section-label" style="margin-top: 3rem;">For real estate investors</div>
+  <div class="services-grid inv">
+    <div class="service-card">
+      <div class="sc-tag investor">Deal analysis</div>
+      <h3>AI Underwriting System</h3>
+      <p>A custom prompt stack and template system that takes property inputs and outputs a full pro forma, comp summary, and investment memo — in minutes, not hours.</p>
+      <div class="sc-price">$1,500–$3,000 <span>one-time</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-tag investor">Deal flow</div>
+      <h3>Acquisition Outreach Stack</h3>
+      <p>Automated direct mail copy, off-market seller email sequences, and wholesaler follow-up workflows. Consistent outreach that runs whether or not you have time that week.</p>
+      <div class="sc-price">$2,000–$4,000 <span>one-time</span></div>
+    </div>
+    <div class="service-card">
+      <div class="sc-tag investor">Investor relations</div>
+      <h3>LP Reporting Automation</h3>
+      <p>Templated investor update and distribution summary system that generates professional reports from your data. Built to your brand, your format, your cadence.</p>
+      <div class="sc-price">Add-on or retainer</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof">
+  <div class="proof-inner">
+    <h2>What clients say after the first 60 days</h2>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-type op">Property operator</div>
+        <div class="proof-quote">"I was skeptical because I'm not a tech person at all. But the systems they built just work — I don't have to think about them. My guest communication is basically on autopilot now."</div>
+        <div class="proof-attr"><strong>Sarah K.</strong>STR operator, 18 units — Fairfield County, CT</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-type op">Property operator</div>
+        <div class="proof-quote">"We went from 40 units to 65 in eight months and didn't hire anyone new. That would not have been possible without the systems we built together."</div>
+        <div class="proof-attr"><strong>Marcus T.</strong>Property management company — Westchester, NY</div>
+      </div>
+      <div class="proof-card inv-proof">
+        <div class="proof-type inv">Real estate investor</div>
+        <div class="proof-quote">"I used to spend 4–5 hours on every deal analysis. Now I spend 20 minutes and the output is better than what I was producing before. I've looked at twice as many deals this quarter."</div>
+        <div class="proof-attr"><strong>James P.</strong>Buy-and-hold investor, 12-unit portfolio — Fairfield County, CT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-eyebrow" style="justify-content: center;">Get started</div>
+  <h2>Start with a free 30-minute audit call</h2>
+  <p>Whether you're managing properties or acquiring them — we'll walk through your current operation, identify your two or three biggest time drains, and tell you honestly what AI can fix and what it can't.</p>
+  <a href="https://calendly.com/stackedpropertyleveraged/30min" target="_blank" class="btn-primary" style="display: inline-block;">Book your free audit →</a>
+  <div class="cta-note">30 minutes. No pitch. You'll leave with at least one actionable insight.</div>
+</section>
+
+<footer>
+  <div class="footer-logo">Leverage</div>
+  <div class="footer-note"><a href="index.html" class="footer-parent">A Stacked Property offering</a> · stackedproperty.com · Fairfield County, CT</div>
+</footer>
+
+<script>
+function togglePain(type, btn) {
+  document.querySelectorAll('.pain-set').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.pain-toggle button').forEach(b => b.classList.remove('active'));
+  document.getElementById('pain-' + type).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleValue(type, btn) {
+  document.querySelectorAll('.value-set').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.value-toggle button').forEach(b => b.classList.remove('active'));
+  document.getElementById('value-' + type).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
